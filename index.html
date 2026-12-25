@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pawan Prajapati | Full Stack Developer</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --bg: #0b0f14;
+      --card: #111821;
+      --card-hover: #161f2c;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #10b981;
+      --green-dark: #059669;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 15, 20, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo span {
+      color: var(--green);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    .nav-cta {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: #ffffff !important;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-weight: 500;
+    }
+
+    .nav-cta:hover {
+      border-color: var(--green);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 76px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-tag {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      color: var(--green);
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .section-title {
+      font-size: 2.1rem;
+      color: #ffffff;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      max-width: 600px;
+      margin-bottom: 36px;
+      font-size: 0.98rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 48px;
+      align-items: center;
+      padding-top: 64px;
+      padding-bottom: 84px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      color: #6ee7b7;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--green);
+      border-radius: 50%;
+    }
+
+    .hero-intro {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .hero h1 {
+      font-size: 3.4rem;
+      line-height: 1.1;
+      color: #ffffff;
+      margin-bottom: 14px;
+      font-weight: 800;
+    }
+
+    .hero h1 span {
+      color: var(--green);
+    }
+
+    .hero-tagline {
+      font-size: 1.35rem;
+      color: #cbd5e1;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 28px;
+      font-size: 0.98rem;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: 0.2s;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: #062118;
+    }
+
+    .btn-primary:hover {
+      background: #34d399;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--muted);
+      background: var(--card);
+    }
+
+    .btn-disabled {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px dashed #334155;
+      cursor: not-allowed;
+    }
+
+    .social-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .social-chip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+
+    .social-chip:hover {
+      color: #ffffff;
+      border-color: var(--green);
+    }
+
+    /* Profile Card (Right Side) */
+    .photo-card-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .photo-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      width: 100%;
+      max-width: 340px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .photo-frame {
+      width: 100%;
+      aspect-ratio: 4 / 4.4;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transform: scale(1.18);
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-name {
+      font-weight: 700;
+      color: #ffffff;
+      font-size: 1rem;
+    }
+
+    .card-role {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .floating-tag {
+      position: absolute;
+      background: #131c28;
+      border: 1px solid #263549;
+      color: #e2e8f0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .tag-1 { top: 48px; left: -12px; }
+    .tag-2 { top: 52%; right: -14px; }
+    .tag-3 { bottom: 64px; left: -18px; }
+
+    /* About & Education */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 14px;
+      font-size: 0.98rem;
+    }
+
+    .edu-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .edu-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .edu-year {
+      font-size: 0.75rem;
+      color: var(--green);
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      margin-bottom: 6px;
+    }
+
+    .edu-card h3 {
+      color: #ffffff;
+      font-size: 1.08rem;
+      margin-bottom: 4px;
+    }
+
+    .edu-card p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin: 0;
+    }
+
+    /* Skills / Capabilities */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      transition: 0.2s;
+    }
+
+    .info-card:hover {
+      border-color: rgba(16, 185, 129, 0.5);
+      background: var(--card-hover);
+    }
+
+    .card-index {
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .info-card h3 {
+      color: #ffffff;
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .info-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+
+    .mini-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mini-tag {
+      font-size: 0.76rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #0b0f14;
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+    }
+
+    /* Project Card */
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      transition: 0.2s;
+    }
+
+    .project-card:hover {
+      border-color: var(--green);
+    }
+
+    .project-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .project-card h3 {
+      font-size: 1.45rem;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 18px;
+      font-size: 0.96rem;
+    }
+
+    /* Certificates */
+    .cert-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: 0.2s;
+    }
+
+    .cert-card:hover {
+      border-color: var(--green);
+      transform: translateY(-2px);
+    }
+
+    .cert-body {
+      padding: 18px 20px;
+    }
+
+    .cert-body h3 {
+      color: #ffffff;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .cert-body p {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+
+    .cert-link {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--green);
+    }
+
+    /* Resume Banner */
+    .resume-box {
+      background: var(--card);
+      border: 1px dashed #334155;
+      border-radius: 16px;
+      padding: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .resume-box h3 {
+      color: #ffffff;
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+
+    .resume-box p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 36px 24px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero, .about-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      .nav-links {
+        gap: 14px;
+        font-size: 0.82rem;
+      }
+      .tag-1, .tag-2, .tag-3 {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="#home" class="logo">P<span>.</span> PAWAN PRAJAPATI</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#contact" class="nav-cta">Let's Talk</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div>
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          AVAILABLE FOR INTERNSHIP / JOBS
+        </div>
+        <p class="hero-intro">Hello, I'm</p>
+        <h1>Pawan <span>Prajapati.</span></h1>
+        <p class="hero-tagline">Aspiring Full Stack Developer (MERN).</p>
+        <p class="hero-desc">
+          I'm an MCA student at Invertis University, Bareilly who enjoys building clean, responsive, and practical web applications using Java, Python, JavaScript, React, Node.js, and MongoDB.
+        </p>
+
+        <div class="btn-group">
+          <a href="#projects" class="btn btn-primary">Explore my work &rarr;</a>
+          <a href="#resume" class="btn btn-outline">Resume (Coming Soon)</a>
+        </div>
+
+        <div class="social-row">
+          <a href="https://www.linkedin.com/in/pawan-prajapati-0a56553a7" target="_blank" class="social-chip">LinkedIn</a>
+          <a href="https://github.com/pawanprajapati-in" target="_blank" class="social-chip">GitHub</a>
+        </div>
+      </div>
+
+      <div class="photo-card-wrap">
+        <span class="floating-tag tag-1">&#9889; React</span>
+        <span class="floating-tag tag-2">&#128293; Java</span>
+        <span class="floating-tag tag-3">&#128187; MERN</span>
+
+        <div class="photo-card">
+          <div class="card-top">
+            <span>PORTFOLIO / 2026</span>
+            <span style="color: #10b981;">&#9679; OPEN TO WORK</span>
+          </div>
+          <div class="photo-frame">
+            <img src="photo.jpg" alt="Pawan Prajapati" />
+          </div>
+          <div class="card-footer">
+            <div>
+              <div class="card-name">Pawan Prajapati</div>
+              <div class="card-role">Full Stack Developer &bull; MCA Student</div>
+            </div>
+            <a href="https://github.com/pawanprajapati-in" target="_blank" style="color: #10b981; font-weight: 700;">&#8599;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Education -->
+    <section id="about">
+      <span class="section-tag">A Little About Me</span>
+      <h2 class="section-title">Learning continuously. Building cleanly.</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            Hi, I'm Pawan, currently pursuing my Master of Computer Applications (MCA) at Invertis University, Bareilly. I enjoy turning ideas into functional, user-friendly web applications and learning how modern software systems work end-to-end.
+          </p>
+          <p>
+            I actively practice Java, Python, JavaScript, and the MERN stack (MongoDB, Express.js, React, Node.js), focusing on writing clean code and deploying real-world projects.
+          </p>
+        </div>
+
+        <div class="edu-grid">
+          <div class="edu-card">
+            <div class="edu-year">2025 &ndash; PRESENT</div>
+            <h3>Master of Computer Applications (MCA)</h3>
+            <p>Invertis University, Bareilly, Uttar Pradesh</p>
+          </div>
+          <div class="edu-card">
+            <div class="edu-year">GRADUATED</div>
+            <h3>Bachelor of Science (B.Sc)</h3>
+            <p>T.D. PG College, Jaunpur, Uttar Pradesh</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills / Capabilities -->
+    <section id="skills">
+      <span class="section-tag">What I Work With</span>
+      <h2 class="section-title">Skills &amp; capabilities.</h2>
+      <p class="section-sub">Core technologies and development skills I use to build full-stack web applications.</p>
+
+      <div class="cards-grid">
+        <div class="info-card">
+          <div class="card-index">01 / FRONTEND</div>
+          <h3>Responsive Web Interfaces</h3>
+          <p>Building clean, mobile-friendly user interfaces with modern HTML, CSS, JavaScript, and React components.</p>
+          <div class="mini-tags">
+            <span class="mini-tag">React</span>
+            <span class="mini-tag">JavaScript</span>
+            <span class="mini-tag">HTML5</span>
+            <span class="mini-tag">CSS3</span>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="card-index">02 / BACKEND</div>
+          <h3>APIs &amp; Server Logic</h3>
+          <p>Creating structured backend services and RESTful APIs using Node.js and Express.js.</p>
+          <div class="mini-tags">
+            <span class="mini-tag">Node.js</span>
+            <span class="mini-tag">Express.js</span>
+            <span class="mini-tag">REST API</span>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="card-index">03 / LANGUAGES &amp; DB</div>
+          <h3>Programming &amp; Databases</h3>
+          <p>Strong foundation in core programming languages, database management, and version control workflows.</p>
+          <div class="mini-tags">
+            <span class="mini-tag">Java</span>
+            <span class="mini-tag">Python</span>
+            <span class="mini-tag">MongoDB</span>
+            <span class="mini-tag">Git &amp; GitHub</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <span class="section-tag">Selected Work</span>
+      <h2 class="section-title">Featured project.</h2>
+      <p class="section-sub">A full-stack project I built and deployed live.</p>
+
+      <div class="project-card">
+        <span class="project-badge">MERN Stack &bull; Live on Vercel</span>
+        <h3>Feedback &amp; Review Aggregator Platform</h3>
+        <p>
+          A full-stack web application designed to collect, manage, and aggregate user feedback and reviews with separate frontend and backend architecture, deployed live on Vercel.
+        </p>
+        <div class="mini-tags" style="margin-bottom: 22px;">
+          <span class="mini-tag">MongoDB</span>
+          <span class="mini-tag">Express.js</span>
+          <span class="mini-tag">React</span>
+          <span class="mini-tag">Node.js</span>
+          <span class="mini-tag">Vercel</span>
+        </div>
+        <div class="btn-group" style="margin-bottom: 0;">
+          <a href="https://feedback-review-aggregator-mern-mvr.vercel.app/" target="_blank" class="btn btn-primary">Live Demo &#8599;</a>
+          <a href="https://github.com/pawanprajapati-in/feedback-review-aggregator-mern" target="_blank" class="btn btn-outline">Source Code</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certificates -->
+    <section id="certificates">
+      <span class="section-tag">Credentials</span>
+      <h2 class="section-title">Certificates &amp; internships.</h2>
+      <p class="section-sub">Verified learning programs and virtual internships I have completed.</p>
+
+      <div class="cards-grid">
+        <div class="cert-card">
+          <a href="Mern.png" target="_blank">
+            <img src="Mern.png" alt="MERN Full Stack Certificate" style="width: 100%; height: 180px; object-fit: cover; display: block; border-bottom: 1px solid #1e293b;" />
+          </a>
+          <div class="cert-body">
+            <div style="font-size: 0.72rem; letter-spacing: 1px; color: #10b981; font-weight: 600; text-transform: uppercase; margin-bottom: 6px;">
+              FULL-STACK INTERNSHIP
+            </div>
+            <h3>MERN Full Stack Development With Project</h3>
+            <p style="font-size: 0.82rem; color: #94a3b8; margin-bottom: 12px;">8-week program &bull; Issued on Dec 05, 2026</p>
+            <a href="Mern.png" target="_blank" class="cert-link">View certificate &#8599;</a>
+          </div>
+        </div>
+
+        <div class="cert-card">
+          <a href="Java.png" target="_blank">
+            <img src="Java.png" alt="Java Full Stack Certificate" style="width: 100%; height: 180px; object-fit: cover; display: block; border-bottom: 1px solid #1e293b;" />
+          </a>
+          <div class="cert-body">
+            <div style="font-size: 0.72rem; letter-spacing: 1px; color: #10b981; font-weight: 600; text-transform: uppercase; margin-bottom: 6px;">
+              FULL-STACK INTERNSHIP
+            </div>
+            <h3>Java Full Stack Development</h3>
+            <p style="font-size: 0.82rem; color: #94a3b8; margin-bottom: 12px;">8-week program &bull; Issued on Mar 07, 2026</p>
+            <a href="Java.png" target="_blank" class="cert-link">View certificate &#8599;</a>
+          </div>
+        </div>
+
+        <div class="cert-card">
+          <a href="AI Ml.png" target="_blank">
+            <img src="AI Ml.png" alt="Google AI-ML Virtual Internship Certificate" style="width: 100%; height: 180px; object-fit: cover; display: block; border-bottom: 1px solid #1e293b;" />
+          </a>
+          <div class="cert-body">
+            <div style="font-size: 0.72rem; letter-spacing: 1px; color: #10b981; font-weight: 600; text-transform: uppercase; margin-bottom: 6px;">
+              EDUSKILLS &bull; INDIA EDU PROGRAM
+            </div>
+            <h3>Google AI-ML Virtual Internship</h3>
+            <p style="font-size: 0.82rem; color: #94a3b8; margin-bottom: 12px;">8-week program &bull; August &ndash; October 2026</p>
+            <a href="AI Ml.png" target="_blank" class="cert-link">View certificate &#8599;</a>
+          </div>
+        </div>
+
+        <div class="cert-card">
+          <a href="Ibm.png" target="_blank">
+            <img src="Ibm.png" alt="IBM SkillsBuild AI Certificate" style="width: 100%; height: 180px; object-fit: cover; display: block; border-bottom: 1px solid #1e293b;" />
+          </a>
+          <div class="cert-body">
+            <div style="font-size: 0.72rem; letter-spacing: 1px; color: #10b981; font-weight: 600; text-transform: uppercase; margin-bottom: 6px;">
+              IBM SKILLSBUILD
+            </div>
+            <h3>Getting Started with Artificial Intelligence</h3>
+            <p style="font-size: 0.82rem; color: #94a3b8; margin-bottom: 12px;">Issued on Feb 21, 2026</p>
+            <a href="https://www.credly.com/badges/7b321906-25f3-4818-8652-85cd7693b1ea" target="_blank" class="cert-link">Verify on Credly &#8599;</a>
+          </div>
+        </div>
+
+        <div class="cert-card">
+          <a href="Meta.png" target="_blank">
+            <img src="Meta.png" alt="Meta IndiaAI LLM Certificate" style="width: 100%; height: 180px; object-fit: cover; display: block; border-bottom: 1px solid #1e293b;" />
+          </a>
+          <div class="cert-body">
+            <div style="font-size: 0.72rem; letter-spacing: 1px; color: #10b981; font-weight: 600; text-transform: uppercase; margin-bottom: 6px;">
+              META &bull; INDIA AI &bull; NASSCOM
+            </div>
+            <h3>LLM For Young Developers - Foundational Course</h3>
+            <p style="font-size: 0.82rem; color: #94a3b8; margin-bottom: 12px;">Issued on Feb 11, 2026</p>
+            <a href="Meta.png" target="_blank" class="cert-link">View certificate &#8599;</a>
+          </div>
+        </div>
+
+        <div class="cert-card">
+          <a href="Microsoft.png" target="_blank">
+            <img src="Microsoft.png" alt="EY and Microsoft AI Skills Passport" style="width: 100%; height: 180px; object-fit: cover; display: block; border-bottom: 1px solid #1e293b;" />
+          </a>
+          <div class="cert-body">
+            <div style="font-size: 0.72rem; letter-spacing: 1px; color: #10b981; font-weight: 600; text-transform: uppercase; margin-bottom: 6px;">
+              EY &bull; MICROSOFT
+            </div>
+            <h3>AI Skills Passport</h3>
+            <p style="font-size: 0.82rem; color: #94a3b8; margin-bottom: 12px;">Certificate of Completion</p>
+            <a href="Microsoft.png" target="_blank" class="cert-link">View certificate &#8599;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resume Section -->
+    <section id="resume">
+      <span class="section-tag">Resume</span>
+      <div class="resume-box">
+        <div>
+          <h3>Updated Resume Coming Soon</h3>
+          <p>I'm currently updating my resume with my latest GitHub, portfolio link, and project details.</p>
+        </div>
+        <button class="btn btn-disabled" disabled>PDF Uploading Soon</button>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" style="border-bottom: none;">
+      <span class="section-tag">Let's Connect</span>
+      <h2 class="section-title">Have an opportunity or idea?</h2>
+      <p class="section-sub">I'm open to internships, collaborative web development projects, and entry-level full-stack roles.</p>
+      <div class="btn-group">
+        <a href="https://www.linkedin.com/in/pawan-prajapati-0a56553a7" target="_blank" class="btn btn-primary">Connect on LinkedIn</a>
+        <a href="https://github.com/pawanprajapati-in" target="_blank" class="btn btn-outline">Follow on GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Pawan Prajapati. Built with HTML &amp; CSS.
+  </footer>
+
+</body>
+</html>
